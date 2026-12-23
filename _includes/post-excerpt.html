@@ -1,0 +1,58 @@
+{%- comment -%}
+  Listing excerpt: first real paragraph, then complete sentences only.
+  Skips headings (and other non-paragraph HTML) so a leading title is not
+  used as the teaser and is not glued onto the following sentence.
+  Prefer one sentence; add a second if the first is very short.
+{%- endcomment -%}
+{%- assign excerpt_out = '' -%}
+{%- assign excerpt_word_count = 0 -%}
+{%- assign p_chunks = include.post.content | split: '<p>' -%}
+{%- for p_chunk in p_chunks -%}
+  {%- if excerpt_out != '' -%}{%- break -%}{%- endif -%}
+  {%- unless p_chunk contains '</p>' -%}{%- continue -%}{%- endunless -%}
+  {%- assign p_text = p_chunk | split: '</p>' | first | strip_html | replace: '&nbsp;', ' ' | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&quot;', '"' | normalize_whitespace | strip -%}
+  {%- assign p_words = p_text | number_of_words -%}
+  {%- if p_words < 8 -%}{%- continue -%}{%- endif -%}
+  {%- assign p_marked = p_text
+    | replace: 'Mr. ', 'Mr.@ '
+    | replace: 'Mrs. ', 'Mrs.@ '
+    | replace: 'Ms. ', 'Ms.@ '
+    | replace: 'Dr. ', 'Dr.@ '
+    | replace: 'Prof. ', 'Prof.@ '
+    | replace: 'St. ', 'St.@ '
+    | replace: 'U.S. ', 'U.S.@ '
+    | replace: '. ', '.| '
+    | replace: '? ', '?| '
+    | replace: '! ', '!| '
+    | replace: '。', '。| '
+    | replace: '？', '？| '
+    | replace: '！', '！| ' -%}
+  {%- assign p_sentences = p_marked | split: '| ' -%}
+  {%- for p_sentence in p_sentences -%}
+    {%- assign s_text = p_sentence | replace: '@ ', ' ' | strip -%}
+    {%- assign s_end = s_text | replace: '"', '' | replace: "'", '' | replace: '”', '' | replace: '’', '' | replace: ')', '' | slice: -1, 1 -%}
+    {%- assign s_is_complete = false -%}
+    {%- if s_end == '.' or s_end == '?' or s_end == '!' or s_end == '。' or s_end == '？' or s_end == '！' -%}
+      {%- assign s_is_complete = true -%}
+    {%- endif -%}
+    {%- unless s_is_complete -%}
+      {%- if excerpt_out != '' -%}{%- break -%}{%- endif -%}
+      {%- continue -%}
+    {%- endunless -%}
+    {%- assign s_words = s_text | number_of_words -%}
+    {%- if excerpt_out == '' -%}
+      {%- assign excerpt_out = s_text -%}
+      {%- assign excerpt_word_count = s_words -%}
+      {%- if excerpt_word_count >= 20 -%}{%- break -%}{%- endif -%}
+    {%- else -%}
+      {%- assign excerpt_combined = excerpt_word_count | plus: s_words -%}
+      {%- if excerpt_combined > 55 -%}{%- break -%}{%- endif -%}
+      {%- assign excerpt_out = excerpt_out | append: ' ' | append: s_text -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if excerpt_out == '' -%}
+    {%- assign excerpt_out = p_text -%}
+  {%- endif -%}
+{%- endfor -%}
+{{ excerpt_out }}
