@@ -11,6 +11,16 @@ layout: default
       <div class="author-name">{{site.author}}</div>
       <p>{{site.about-author}}</p>
     </div>
+    <nav class="site-nav" aria-label="Site">
+      <a href="{{site.baseurl}}/">Writing</a>
+      <a href="{{site.baseurl}}/tags/">Tags</a>
+      {% if site.social-github %}
+        <a href="https://github.com/{{site.social-github}}">GitHub</a>
+      {% endif %}
+      {% if site.social-linkedin %}
+        <a href="https://www.linkedin.com/in/{{site.social-linkedin}}">LinkedIn</a>
+      {% endif %}
+    </nav>
   </header> <!-- End Header -->
   <footer>
     <section class="contact">
