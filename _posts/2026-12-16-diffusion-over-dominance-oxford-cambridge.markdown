@@ -12,8 +12,6 @@ author: Nick Lambson
 
 On the morning of Wednesday, 16 December 2026, Nick Lambson lectured at Beijing Language and Culture University to visiting students from the University of Oxford and the University of Cambridge. The talk, *Diffusion over Dominance* (扩散胜于主导), lasted 1 hour and 40 minutes.
 
-![Nick Lambson with visiting students from Oxford and Cambridge](/assets/img/oxford-cambridge-lecture/classroom-selfie.jpg)
-
 The invitation came from Vice Dean Han Lintao. The international cooperation office had asked for a talk to about 60 Oxford and Cambridge students on China’s recent development in AI, and Han recommended Lambson. Lambson placed the lecture in a particular moment: the recent NVIDIA saga, and the discussions between Xi Jinping and Donald Trump at the G20. On NVIDIA, he drew attention to a less commonly reported point. Beijing had already restricted imports of NVIDIA chips, and it is encouraging the domestic development and production of advanced AI chips through Huawei, reducing dependence on foreign chipmakers.
 
 Asked what a reader should remember, Lambson answered in one sentence: “There’s more than one way to win the AI race.”
