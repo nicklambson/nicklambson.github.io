@@ -11,9 +11,11 @@ html {
 }
 
 body {
-  font-family: 'Lato', sans-serif;
+  font-family: $font-serif;
+  font-size: 19px;
+  line-height: 1.65;
   color: $body-color;
-  background-color: #fbfbfb;
+  background-color: $paper;
   margin: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -32,10 +34,14 @@ img {
 img + em {
   text-align: center;
   display: block;
-  margin-top: 10px;
-  font-style: normal;
-  font-weight: bold;
-  font-size: 14px;
+  margin: 6px auto 26px;
+  max-width: 62ch;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: $caption;
+  font-family: $font-serif;
 }
 
 blockquote {
@@ -109,21 +115,23 @@ table tfoot td {
 }
 
 .wrapper {
-  max-width: 1250px;
+  max-width: 1240px;
   position: relative;
 }
 
 .post, .article-page {
-  background-color: #fff;
+  background-color: transparent;
+  box-shadow: none;
+  border-radius: 0;
 }
 
 ::-moz-selection {
-  background: rgba(38, 57, 89, 0.8);
+  background: rgba(138, 43, 43, 0.8);
   color: $white;
 }
 
 ::selection {
-  background: rgba(38, 57, 89, 0.8);
+  background: rgba(138, 43, 43, 0.8);
   color: $white;
 }
 
