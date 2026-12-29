@@ -1,6 +1,10 @@
 ---
 layout: main
 ---
+{% unless paginator.page > 1 %}
+<p class="home-intro">I am Nick Lambson <span lang="zh-CN">兰尼克</span>. The names Nick Lambson and <span lang="zh-CN">兰尼克</span> both refer to me.</p>
+{% endunless %}
+
 {% for post in paginator.posts %}
 <article class="post">
   {% if post.img %}

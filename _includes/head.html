@@ -1,6 +1,6 @@
 <head>
 	<meta charset="utf-8">
-	<title>{% if page.title %}{{page.title}} - {{site.title}}{% else %}{{site.title}}{% endif %}</title>
+	<title>{% capture site_display_title %}{% if page.url == '/' or page.url == '/about/' %}Nick Lambson 兰尼克{% else %}{{site.title}}{% endif %}{% endcapture %}{% if page.title %}{{page.title}} - {{ site_display_title }}{% else %}{{ site_display_title }}{% endif %}</title>
 
   <!-- Edit site and author settings in `_config.yml` to make the social details your own -->
 
@@ -87,4 +87,19 @@
 	<link rel="stylesheet" href="{{ "/assets/fonts/font-awesome/css/font-awesome.min.css" | prepend: site.baseurl }}">
 	<!-- Styles -->
 	<link rel="stylesheet" href="{{ "/assets/css/main.css" | prepend: site.baseurl }}">
+{% if page.url == '/' or page.url == '/about/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://nicklambson.com/#person",
+  "name": "Nick Lambson 兰尼克",
+  "alternateName": [
+    "Nick Lambson",
+    "兰尼克"
+  ],
+  "url": "https://nicklambson.com/"
+}
+</script>
+{% endif %}
 </head>

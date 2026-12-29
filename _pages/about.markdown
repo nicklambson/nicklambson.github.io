@@ -4,7 +4,7 @@ title: About
 permalink: /about/
 ---
 
-I am an American localization engineer, educator, and doctoral student living in Beijing. I have worked and taught in China since 2017, and those years have shaped both my professional work and the questions I now study.
+I am Nick Lambson <span lang="zh-CN">兰尼克</span>, an American localization engineer, educator, and doctoral student living in Beijing. I have worked and taught in China since 2017, and those years have shaped both my professional work and the questions I now study. Nick Lambson and <span lang="zh-CN">兰尼克</span> are my English and Chinese names.
 
 At Beijing Language and Culture University, I am a Senior Foreign Lecturer in the AI Translation Program. I teach AI translation, localization project management, business English, and Python for localization engineering, and I am also a visiting professor at the MBA Education Center of China Agricultural University. I have also taught at Peking University and University of Science and Technology Beijing. In September 2026 I began a PhD in Global Communication at the School of Journalism and Communication, Renmin University of China, with support from the Beijing Government Scholarship. My doctoral interests include the difference between benevolence and sapience, and how that difference bears on AI policy in China and the United States.
 
